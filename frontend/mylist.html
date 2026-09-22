@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listelerim | MySort</title>
+    <link rel="icon" href="img/cover.php?t=avatar&seed=logo&text=MS&w=64&h=64">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="navbar-root"></div>
+
+    <main class="container">
+        <div class="page-head">
+            <h1>Listelerim</h1>
+            <p>İçerikleri sıraladığın listelerini oluştur, düzenle ve gizlilik durumlarını yönet.</p>
+        </div>
+
+        <div class="section">
+            <h3>Yeni Liste Oluştur</h3>
+            <form id="create-form" class="mt-16" style="display:flex;gap:10px;flex-wrap:wrap;">
+                <input class="input" id="new-list-name" placeholder="Liste adı (örn. En İyi Bilim Kurgu Filmleri)" maxlength="100" style="flex:1;min-width:240px;">
+                <select class="input" id="new-list-privacy" style="width:auto;">
+                    <option value="public">Herkese açık</option>
+                    <option value="private">Özel</option>
+                </select>
+                <button class="btn btn-primary" type="submit">Oluştur</button>
+            </form>
+        </div>
+
+        <div id="mylists" class="list-cards mt-24"><div class="loading"><div class="spinner"></div></div></div>
+
+        <div class="section" id="editor-box"></div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/mylist.js"></script>
+</body>
+</html>

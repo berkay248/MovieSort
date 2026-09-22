@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giriş Yap | MySort</title>
+    <link rel="icon" href="img/cover.php?t=avatar&seed=logo&text=MS&w=64&h=64">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="navbar-root"></div>
+
+    <main class="container">
+        <div class="auth-wrap">
+            <h1>Tekrar hoş geldin 👋</h1>
+            <p class="sub">Hesabına giriş yap ve listelerine devam et.</p>
+            <form id="login-form">
+                <div class="field">
+                    <label for="email">E-posta</label>
+                    <input class="input" id="email" type="email" autocomplete="email" placeholder="ornek@eposta.com">
+                </div>
+                <div class="field">
+                    <label for="password">Şifre</label>
+                    <input class="input" id="password" type="password" autocomplete="current-password" placeholder="••••••••">
+                </div>
+                <button class="btn btn-primary btn-block" type="submit">Giriş Yap</button>
+            </form>
+            <div class="auth-switch">Henüz hesabın yok mu? <a href="register.html">Hesap oluştur</a></div>
+        </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/login.js"></script>
+</body>
+</html>

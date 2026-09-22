@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MySort | Film, Dizi ve Anime Listeleri</title>
+    <link rel="icon" href="img/cover.php?t=avatar&seed=logo&text=MS&w=64&h=64">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="navbar-root"></div>
+
+    <header class="hero">
+        <div class="container">
+            <h1>Film, dizi ve animeleri sırala, paylaş.</h1>
+            <p>Kendi listeni oluştur, diğer kullanıcıların listelerini keşfet, beğendiğin yapımlara puan ver.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="filters">
+            <button class="chip active" data-type="">Tümü</button>
+            <button class="chip" data-type="movie">Film</button>
+            <button class="chip" data-type="series">Dizi</button>
+            <button class="chip" data-type="anime">Anime</button>
+            <select class="input search-input" id="genre-filter" style="flex:0 0 auto;width:auto;">
+                <option value="">Tüm Türler</option>
+            </select>
+            <div class="grow"></div>
+            <input class="input search-input" id="search-box" type="search" placeholder="Başlık ara...">
+        </div>
+        <div id="count-line" class="mb-16" style="color:var(--muted);font-size:13px;"></div>
+        <div id="grid" class="grid"><div class="loading"><div class="spinner"></div><div>Yükleniyor...</div></div></div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/index.js"></script>
+</body>
+</html>
