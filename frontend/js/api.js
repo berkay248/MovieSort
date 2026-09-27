@@ -44,3 +44,9 @@ function qs(params) {
     }
     return parts.length ? '?' + parts.join('&') : '';
 }
+
+function withQuery(base, params) {
+    const s = qs(params);
+    if (!s) return base;
+    return base + (base.includes('?') ? '&' + s.slice(1) : s);
+}

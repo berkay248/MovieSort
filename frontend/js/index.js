@@ -4,7 +4,7 @@ let selectedGenre = '';
 function contentCard(c) {
     return `
         <div class="card" onclick="location.href='content.html?id=${c.content_id}'">
-            <img class="card-cover" src="${coverUrl(c.cover_image, c.title, c.type, 380, 560)}" alt="${escapeHtml(c.title)}" loading="lazy">
+            <img class="card-cover" src="${itemImg(c, 380, 560)}" alt="${escapeHtml(c.title)}" loading="lazy">
             <div class="card-body">
                 <div class="card-title">${escapeHtml(c.title)}</div>
                 <div class="card-meta">
@@ -25,7 +25,7 @@ async function loadContents() {
     const search = document.getElementById('search-box').value.trim();
     const params = { type: selectedType, genre: selectedGenre, q: search };
     try {
-        const data = await API.get('content.php?action=list' + qs(params));
+        const data = await API.get(withQuery('content.php?action=list', params));
         const genres = document.getElementById('genre-filter');
         if (genres.options.length <= 1) {
             for (const g of data.genres || []) {

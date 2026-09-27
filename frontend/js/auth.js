@@ -17,6 +17,11 @@ function coverUrl(seed, title, type, w = 320, h = 460) {
     return COVER_BASE + qs({ t: 'content', seed, title, type, w, h });
 }
 
+function itemImg(c, w = 380, h = 560) {
+    if (c && c.poster_path) return c.poster_path;
+    return coverUrl(c.cover_image, c.title, c.type, w, h);
+}
+
 function avatarUrl(user, size = 96) {
     return COVER_BASE + qs({
         t: 'avatar',
@@ -117,6 +122,7 @@ function renderNavbar() {
                     ${link('index.html', 'discover', 'Keşfet')}
                     ${link('lists.html', 'lists', 'Listeler')}
                     ${link('mylist.html', 'mylists', 'Listelerim', true)}
+                    ${currentUser && currentUser.is_admin ? link('admin.html', 'admin', 'Yönetim') : ''}
                 </div>
                 <div class="nav-right">${right}</div>
             </div>

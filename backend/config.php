@@ -6,7 +6,17 @@ const DB_USER = 'root';
 const DB_PASS = '';
 const DB_NAME = 'mysortdb';
 
+/* İndirilen afişlerin kaydedileceği klasör (web üzerinden erişilebilir olmalı) */
+const POSTER_DIR = __DIR__ . '/../frontend/img/posters';
+const POSTER_URL_BASE = '/MySort/frontend/img/posters';
+
+/* Film/Dizi/Bilim Kurgu için TMDB kullanmak istersen API anahtarını buraya yazın.
+   Boş bırakılırsa sistem otomatik olarak Wikipedia görsel aramasına düşer. */
+const TMDB_API_KEY = '';
+
 header('Content-Type: application/json; charset=utf-8');
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+header('Pragma: no-cache');
 
 try {
     $pdo = new PDO(
@@ -55,6 +65,22 @@ function require_auth(): int
     return $id;
 }
 
+function require_admin(): int
+{
+    global $pdo;
+    $id = current_user_id();
+    if ($id === null) {
+        json_error('Bu işlem için giriş yapmanız gerekiyor.', 401);
+    }
+    $stmt = $pdo->prepare('SELECT is_admin FROM user WHERE user_id = ?');
+    $stmt->execute([$id]);
+    $row = $stmt->fetch();
+    if (!$row || (int)$row['is_admin'] !== 1) {
+        json_error('Bu işlem için yönetici (admin) yetkisi gerekiyor.', 403);
+    }
+    return $id;
+}
+
 function post(string $key, $default = '')
 {
     return trim((string)($_POST[$key] ?? $default));
@@ -86,6 +112,7 @@ function content_shape(array $row): array
         'release_year' => $row['release_year'],
         'summary' => $row['summary'],
         'cover_image' => $row['cover_image'],
+        'poster_path' => $row['poster_path'] ?? '',
         'avg_rating' => isset($row['avg_rating']) && $row['avg_rating'] !== null ? round((float)$row['avg_rating'], 1) : null,
         'review_count' => (int)($row['review_count'] ?? 0),
     ];

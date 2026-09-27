@@ -13,7 +13,14 @@ async function load() {
         pageData = data;
         const c = data.content;
         document.title = c.title + ' | MySort';
-        cover.innerHTML = `<img class="detail-cover" src="${coverUrl(c.cover_image, c.title, c.type, 400, 600)}" alt="${escapeHtml(c.title)}">`;
+        const posterSrc = itemImg(c, 400, 600);
+        const fallbackSrc = coverUrl(c.cover_image, c.title, c.type, 400, 600);
+        cover.innerHTML =
+            `<img class="detail-cover" src="${posterSrc}" alt="${escapeHtml(c.title)}"` +
+            (posterSrc !== fallbackSrc
+                ? ` onerror="this.onerror=null;this.src='${fallbackSrc}'"`
+                : '') +
+            '>';
 
         info.innerHTML = `
             <div class="card-meta mb-16">${typeBadge(c.type)} <span style="color:var(--muted)">${c.genre} · ${c.release_year}</span></div>

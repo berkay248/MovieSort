@@ -71,6 +71,13 @@ $kerem = $userIds['kerem@example.com'];
 $melis = $userIds['melis@example.com'];
 $berk = $userIds['berk@example.com'];
 
+/* Varsayılan yönetici (admin) hesabı */
+$adminStmt = $pdo->prepare(
+    'INSERT INTO user (user_name, user_surname, email, password, profile_photo, registration_date, is_admin)
+     VALUES (?, ?, ?, ?, ?, NOW(), 1)'
+);
+$adminStmt->execute(['Admin', 'Yetkili', 'admin@mysort.com', password_hash('admin123', PASSWORD_DEFAULT), 'avatar6']);
+
 function insert_list(PDO $pdo, int $ownerId, string $name, string $privacy, array $ordered): int
 {
     $stmt = $pdo->prepare('INSERT INTO list (user_id, list_name, privacy_status) VALUES (?, ?, ?)');

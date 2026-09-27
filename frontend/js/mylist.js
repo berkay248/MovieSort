@@ -82,7 +82,7 @@ async function editList(listId) {
             itemsBox.innerHTML = l.items.map((it, i) => `
                 <div class="list-item">
                     <span class="rank">${i + 1}</span>
-                    <img class="thumb" src="${coverUrl(it.cover_image, it.title, it.type, 120, 170)}" alt="">
+                    <img class="thumb" src="${itemImg(it, 120, 170)}" alt="">
                     <div class="info">
                         <div class="t"><a href="content.html?id=${it.content_id}">${escapeHtml(it.title)}</a></div>
                         <div class="m">${typeBadge(it.type)} ${it.genre} · ${it.release_year}</div>

@@ -110,7 +110,7 @@ async function loadTab(tab) {
                 ? `<div class="review-list">${data.reviews.map(r => `
                     <div class="review">
                         <div class="review-head">
-                            <img class="thumb" style="width:46px;height:64px;" src="${coverUrl(r.cover_image, r.title, r.type, 100, 140)}" alt="">
+                            <img class="thumb" style="width:46px;height:64px;" src="${itemImg(r, 100, 140)}" alt="">
                             <div>
                                 <div class="review-user"><a href="content.html?id=${r.content_id}">${escapeHtml(r.title)}</a></div>
                                 <div class="review-date">${fmtDate(r.created_at)}</div>
@@ -130,7 +130,7 @@ async function loadTab(tab) {
                 ? `<div class="review-list">${data.activities.map(a => `
                     <div class="review">
                         <div class="review-head">
-                            <img class="thumb" style="width:46px;height:64px;" src="${coverUrl(a.cover_image || '', a.title || '', a.type || '', 100, 140)}" alt="">
+                            <img class="thumb" style="width:46px;height:64px;" src="${itemImg({ cover_image: a.cover_image || '', title: a.title || '', type: a.type || '', poster_path: a.poster_path }, 100, 140)}" alt="">
                             <div>
                                 <div class="review-user">${a.action_type === 'review'
                                     ? '<a href="content.html?id=' + a.content_id + '">' + escapeHtml(a.title || '') + '</a> için yorum yaptı'

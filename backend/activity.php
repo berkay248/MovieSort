@@ -10,7 +10,7 @@ switch ($action) {
 
         $stmt = $pdo->prepare(
             'SELECT a.activity_id, a.action_type, a.date,
-                    c.content_id, c.title, c.type, c.cover_image
+                    c.content_id, c.title, c.type, c.cover_image, c.poster_path
              FROM activity a
              LEFT JOIN content c ON c.content_id = a.content_id
              WHERE a.user_id = ?
@@ -26,6 +26,7 @@ switch ($action) {
                 'title' => $a['title'],
                 'type' => $a['type'],
                 'cover_image' => $a['cover_image'],
+                'poster_path' => $a['poster_path'] ?? '',
             ];
         }, $stmt->fetchAll());
         json_out(['activities' => $activities]);

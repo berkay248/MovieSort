@@ -96,7 +96,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!q) { results.innerHTML = ''; return; }
             timer = setTimeout(async () => {
                 try {
-                    const data = await API.get('user.php?action=search' + qs({ q }));
+                    const data = await API.get(withQuery('user.php?action=search', { q }));
                     results.innerHTML = data.users.map(u => `
                         <div class="convo" data-user="${u.user_id}" data-name="${escapeHtml(u.user_name + ' ' + u.user_surname)}">
                             <span class="avatar"><img src="${avatarUrl(u, 76)}" alt=""></span>

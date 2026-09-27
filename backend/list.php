@@ -7,7 +7,7 @@ $method = $_SERVER['REQUEST_METHOD'];
 function fetch_list_items(PDO $pdo, int $listId): array
 {
     $stmt = $pdo->prepare(
-        'SELECT ld.content_id, ld.rank_number, c.title, c.type, c.genre, c.release_year, c.cover_image
+        'SELECT ld.content_id, ld.rank_number, c.title, c.type, c.genre, c.release_year, c.cover_image, c.poster_path
          FROM list_detail ld
          JOIN content c ON c.content_id = ld.content_id
          WHERE ld.list_id = ?
@@ -24,6 +24,7 @@ function fetch_list_items(PDO $pdo, int $listId): array
             'genre' => $row['genre'],
             'release_year' => $row['release_year'],
             'cover_image' => $row['cover_image'],
+            'poster_path' => $row['poster_path'],
         ];
     }
     return $items;

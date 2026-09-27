@@ -80,7 +80,7 @@ switch ($action) {
         $target = (int)get_param('user_id');
         $stmt = $pdo->prepare(
             'SELECT r.review_id, r.rating, r.review_text, r.created_at,
-                    c.content_id, c.title, c.type, c.cover_image
+                    c.content_id, c.title, c.type, c.cover_image, c.poster_path
              FROM review r JOIN content c ON c.content_id = r.content_id
              WHERE r.user_id = ?
              ORDER BY r.created_at DESC LIMIT 50'
@@ -96,6 +96,7 @@ switch ($action) {
                 'title' => $rv['title'],
                 'type' => $rv['type'],
                 'cover_image' => $rv['cover_image'],
+                'poster_path' => $rv['poster_path'] ?? '',
             ];
         }, $stmt->fetchAll());
         json_out(['reviews' => $reviews]);

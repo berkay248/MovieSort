@@ -67,7 +67,11 @@ switch ($action) {
         }
 
         $_SESSION['user_id'] = (int)$user['user_id'];
-        json_out(['user_id' => (int)$user['user_id'], 'message' => 'Giriş başarılı.']);
+        json_out([
+            'user_id' => (int)$user['user_id'],
+            'is_admin' => (int)($user['is_admin'] ?? 0),
+            'message' => 'Giriş başarılı.',
+        ]);
 
     case 'logout':
         if ($method !== 'POST') json_error('Geçersiz istek yöntemi.', 405);
@@ -80,7 +84,7 @@ switch ($action) {
         if (!$id) json_out(['user' => null]);
 
         $stmt = $pdo->prepare(
-            'SELECT user_id, user_name, user_surname, email, profile_photo, registration_date
+            'SELECT user_id, user_name, user_surname, email, profile_photo, registration_date, is_admin
              FROM user WHERE user_id = ?'
         );
         $stmt->execute([$id]);
@@ -88,6 +92,7 @@ switch ($action) {
         if (!$user) json_out(['user' => null]);
 
         $user['user_id'] = (int)$user['user_id'];
+        $user['is_admin'] = (int)$user['is_admin'];
         json_out(['user' => $user]);
 
     default:
