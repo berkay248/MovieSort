@@ -105,18 +105,45 @@ function resolve_wiki_image(string $title): ?string
     return null;
 }
 
-/* --- Jikan (anime) --- */
+/* --- Jikan & AniList (anime) --- */
 
 function jikan_search_image(string $title): ?string
 {
     $url = 'https://api.jikan.moe/v4/anime?q=' . rawurlencode($title) . '&limit=1&sfw=true';
-    $body = http_get($url, 15);
+    $body = http_get($url, 8);
     if ($body === null) return null;
     $d = json_decode($body, true);
     if (!isset($d['data'][0]['images']['jpg'])) return null;
     $jpg = $d['data'][0]['images']['jpg'];
     if (!empty($jpg['large_image_url'])) return $jpg['large_image_url'];
     if (!empty($jpg['image_url'])) return $jpg['image_url'];
+    return null;
+}
+
+function anilist_search_image(string $title): ?string
+{
+    $query = 'query ($search: String) { Media(search: $search, type: ANIME, sort: POPULARITY_DESC) { coverImage { extraLarge large } } }';
+    $payload = json_encode(['query' => $query, 'variables' => ['search' => $title]]);
+    $ch = curl_init('https://graphql.anilist.co');
+    curl_setopt_array($ch, [
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_POST => true,
+        CURLOPT_POSTFIELDS => $payload,
+        CURLOPT_CONNECTTIMEOUT => 8,
+        CURLOPT_TIMEOUT => 15,
+        CURLOPT_SSL_VERIFYPEER => true,
+        CURLOPT_USERAGENT => 'MySort/1.0 (XAMPP Windows; +http://localhost/MySort)',
+        CURLOPT_HTTPHEADER => ['Content-Type: application/json', 'Accept: application/json'],
+    ]);
+    $body = curl_exec($ch);
+    $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+    if ($body === false || $body === '' || $code >= 400) return null;
+    $d = json_decode((string)$body, true);
+    $img = $d['data']['Media']['coverImage'] ?? null;
+    if (!is_array($img)) return null;
+    if (!empty($img['extraLarge'])) return $img['extraLarge'];
+    if (!empty($img['large'])) return $img['large'];
     return null;
 }
 
@@ -164,6 +191,8 @@ function resolve_poster_url(string $type, string $title): ?string
     /* series ve anime */
     if ($type === 'anime') {
         $img = jikan_search_image($title);
+        if ($img !== null) return $img;
+        $img = anilist_search_image($title);
         if ($img !== null) return $img;
     }
     $img = tvmaze_search_image($title);
